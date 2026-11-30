@@ -83,8 +83,7 @@ VALUES
 ('Ana Souza', NULL, 'ana@equilibrium.test', 'AQAAAAIAAYagAAAAEAzDD/jwZjS6KtYjRvFp1VjfyOUcmfMChfva33bG/mIwn0VY6tB7ZKQo2s89FdVCQw==', 'Paciente'),
 ('Lucas Oliveira', NULL, 'lucas@equilibrium.test', 'AQAAAAIAAYagAAAAEAzDD/jwZjS6KtYjRvFp1VjfyOUcmfMChfva33bG/mIwn0VY6tB7ZKQo2s89FdVCQw==', 'Paciente'),
 ('Mariana Costa', NULL, 'mariana@equilibrium.test', 'AQAAAAIAAYagAAAAEAzDD/jwZjS6KtYjRvFp1VjfyOUcmfMChfva33bG/mIwn0VY6tB7ZKQo2s89FdVCQw==', 'Medico'),
-('Pedro Almeida', NULL, 'pedro@equilibrium.test', 'AQAAAAIAAYagAAAAEAzDD/jwZjS6KtYjRvFp1VjfyOUcmfMChfva33bG/mIwn0VY6tB7ZKQo2s89FdVCQw==', 'Medico'),
-('Admin Demonstracao', NULL, 'admin@equilibrium.test', 'AQAAAAIAAYagAAAAEAzDD/jwZjS6KtYjRvFp1VjfyOUcmfMChfva33bG/mIwn0VY6tB7ZKQo2s89FdVCQw==', 'Admin')
+('Pedro Almeida', NULL, 'pedro@equilibrium.test', 'AQAAAAIAAYagAAAAEAzDD/jwZjS6KtYjRvFp1VjfyOUcmfMChfva33bG/mIwn0VY6tB7ZKQo2s89FdVCQw==', 'Medico')
 ON DUPLICATE KEY UPDATE
     Nome = VALUES(Nome),
     Senha = VALUES(Senha),
@@ -106,10 +105,6 @@ FROM usuarios WHERE Email = 'mariana@equilibrium.test' AND Tipo = 'Medico';
 INSERT IGNORE INTO medicos (Id, CRM, Especialidade)
 SELECT Id, 'CRM-DEMO-002', 'Psiquiatria'
 FROM usuarios WHERE Email = 'pedro@equilibrium.test' AND Tipo = 'Medico';
-
-INSERT IGNORE INTO administradores (Id, NivelAcesso)
-SELECT Id, 'Total'
-FROM usuarios WHERE Email = 'admin@equilibrium.test' AND Tipo = 'Admin';
 
 -- Conteudo ficticio para as telas de demonstracao. A data do registro fica recente.
 INSERT INTO prontuarios (PacienteId, Observacoes, DataAtendimento)
@@ -153,5 +148,4 @@ WHERE pu.Email = 'lucas@equilibrium.test'
 SELECT Id, Nome, Email, Tipo FROM usuarios ORDER BY Id;
 SELECT p.Id, u.Nome, p.Idade FROM pacientes p JOIN usuarios u ON u.Id = p.Id;
 SELECT m.Id, u.Nome, m.CRM, m.Especialidade FROM medicos m JOIN usuarios u ON u.Id = m.Id;
-SELECT * FROM administradores;
 SELECT * FROM consultas ORDER BY DataHora;

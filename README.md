@@ -32,7 +32,7 @@ O pacote ja esta listado no arquivo `Equilibrium/Equilibrium.csproj`, entao nao 
 1. Inicie o MySQL Server.
 2. Abra o MySQL Workbench e conecte ao servidor local.
 3. Abra o arquivo `.sql/01_criar_banco.sql`.
-4. Execute o script. Ele cria as tabelas e adiciona pacientes, profissionais, consultas e uma conta de administrador ficticios.
+4. Execute o script. Ele cria as tabelas e adiciona pacientes, profissionais e consultas ficticios. O administrador de desenvolvimento e configurado separadamente pela aplicacao.
 
 As contas de exemplo usam a senha `Demo123!`. Por exemplo, entre com `ana@equilibrium.test` para acessar como paciente.
 
