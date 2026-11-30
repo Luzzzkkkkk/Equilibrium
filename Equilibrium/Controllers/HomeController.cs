@@ -47,9 +47,6 @@ public class HomeController : Controller
     }
 
     [Authorize(Roles = "Paciente")]
-    public IActionResult BemEstar() => View();
-
-    [Authorize(Roles = "Paciente")]
     public async Task<IActionResult> Configuracoes()
     {
         var paciente = await _context.Pacientes.FindAsync(UsuarioId);

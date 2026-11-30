@@ -115,8 +115,9 @@ body {
 
 .sidebar nav a:hover,
 .sidebar nav a.ativo {
-    background: rgba(220, 234, 244, .62);
-    color: #243746;
+    background: rgba(255, 255, 255, .68);
+    color: var(--savory-sage);
+    box-shadow: inset 3px 0 0 var(--desert-peach);
 }
 
 .sidebar nav a.ativo::before {
@@ -349,6 +350,12 @@ a:hover {
     font-size: 14px;
 }
 
+.card a.botao,
+.card a.botao:hover,
+.card a.botao:focus {
+    color: #F8F6EF;
+}
+
 .card a.auth-button {
     color: var(--surface);
 }
@@ -445,6 +452,10 @@ header > .navbar {
     color: var(--savory-sage) !important;
 }
 
+header .navbar .btn {
+    border-radius: 10px;
+}
+
 .btn-primary,
 .nav-pills .nav-link.active,
 .nav-pills .show > .nav-link {
@@ -458,11 +469,61 @@ a {
 }
 
 .auth-page {
-    min-height: calc(100vh - 150px);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex: 1;
+    min-height: calc(100vh - 130px);
     display: grid;
     place-items: center;
     padding: 42px 18px;
-    background: radial-gradient(ellipse at 12% 15%, rgba(220, 234, 244, .22), transparent 25rem);
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, .48), transparent 34rem),
+        radial-gradient(ellipse at 8% 20%, rgba(175, 200, 216, .72), transparent 29rem),
+        radial-gradient(ellipse at 92% 78%, rgba(119, 155, 181, .42), transparent 31rem),
+        radial-gradient(ellipse at 76% 8%, rgba(220, 234, 244, .7), transparent 23rem),
+        linear-gradient(135deg, #F2F0E8 0%, #EAF1F5 52%, #DCEAF4 100%);
+}
+
+.container-fluid:has(.auth-page) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 128px);
+}
+
+.container-fluid:has(.auth-page) main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-bottom: 0 !important;
+}
+
+.auth-page::before,
+.auth-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(82, 117, 144, .22);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-page::before {
+    width: 470px;
+    height: 470px;
+    top: -250px;
+    right: 5%;
+    background: linear-gradient(145deg, rgba(255, 255, 255, .2), rgba(175, 200, 216, .12));
+    box-shadow: 0 0 0 32px rgba(255, 255, 255, .18), 0 0 0 70px rgba(82, 117, 144, .07);
+}
+
+.auth-page::after {
+    width: 330px;
+    height: 330px;
+    bottom: -185px;
+    left: 8%;
+    background: linear-gradient(145deg, rgba(220, 234, 244, .35), rgba(119, 155, 181, .12));
+    box-shadow: 0 0 0 30px rgba(255, 255, 255, .2), 0 0 0 62px rgba(82, 117, 144, .08);
 }
 
 .auth-card {
