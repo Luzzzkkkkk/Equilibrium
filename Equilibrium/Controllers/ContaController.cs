@@ -6,9 +6,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
-using Microsoft.AspNetCore.DataProtection;
-using Microsoft.AspNetCore.WebUtilities;
-using System.Text;
 
 namespace Equilibrium.Controllers;
 
@@ -16,16 +13,13 @@ public class ContaController : Controller
 {
     private readonly AppDbContext _context;
     private readonly IPasswordHasher<Usuarios> _hasher;
-    private readonly IDataProtector _resetProtector;
 
     public ContaController(
         AppDbContext context,
-        IPasswordHasher<Usuarios> hasher,
-        IDataProtectionProvider protectionProvider)
+        IPasswordHasher<Usuarios> hasher)
     {
         _context = context;
         _hasher = hasher;
-        _resetProtector = protectionProvider.CreateProtector("Equilibrium.PasswordReset.v1");
     }
 
     [HttpGet]
@@ -142,55 +136,6 @@ public class ContaController : Controller
             "Admin" => RedirectToAction("Index", "Admin"),
             _ => RedirectToAction("Login")
         };
-    }
-
-    [HttpGet]
-    public IActionResult EsqueciSenha() => View();
-
-    [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> EsqueciSenha(SolicitarRedefinicaoViewModel model)
-    {
-        if (!ModelState.IsValid) return View(model);
-
-        var email = model.Email.Trim().ToLowerInvariant();
-        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
-        TempData["Mensagem"] = "Se o e-mail estiver cadastrado, as instruções estarão disponíveis aqui.";
-        if (usuario is not null)
-        {
-            var payload = $"{usuario.Email}|{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}";
-            var token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(_resetProtector.Protect(payload)));
-            TempData["LinkDesenvolvimento"] = Url.Action(nameof(RedefinirSenha), "Conta", new { token, email = usuario.Email }, Request.Scheme);
-        }
-        return View();
-    }
-
-    [HttpGet]
-    public IActionResult RedefinirSenha(string email, string token) => View(new RedefinirSenhaViewModel { Email = email, Token = token });
-
-    [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> RedefinirSenha(RedefinirSenhaViewModel model)
-    {
-        if (!ModelState.IsValid) return View(model);
-        try
-        {
-            var protectedValue = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(model.Token));
-            var payload = _resetProtector.Unprotect(protectedValue).Split('|');
-            if (payload.Length != 2 || !string.Equals(payload[0], model.Email, StringComparison.OrdinalIgnoreCase) ||
-                DateTimeOffset.UtcNow - DateTimeOffset.FromUnixTimeSeconds(long.Parse(payload[1])) > TimeSpan.FromMinutes(30))
-                throw new InvalidOperationException();
-        }
-        catch
-        {
-            ModelState.AddModelError(string.Empty, "Este link expirou ou não é válido. Solicite outro.");
-            return View(model);
-        }
-
-        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == model.Email);
-        if (usuario is null) return NotFound();
-        usuario.Senha = _hasher.HashPassword(usuario, model.NovaSenha);
-        await _context.SaveChangesAsync();
-        TempData["Mensagem"] = "Senha alterada. Entre com sua nova senha.";
-        return RedirectToAction(nameof(Login));
     }
 
     [HttpPost]

@@ -32,16 +32,3 @@ public class LoginViewModel
     [Required, EmailAddress] public string Email { get; set; } = string.Empty;
     [Required, DataType(DataType.Password)] public string Senha { get; set; } = string.Empty;
 }
-
-public class SolicitarRedefinicaoViewModel
-{
-    [Required, EmailAddress] public string Email { get; set; } = string.Empty;
-}
-
-public class RedefinirSenhaViewModel
-{
-    [Required] public string Email { get; set; } = string.Empty;
-    [Required] public string Token { get; set; } = string.Empty;
-    [Required, StringLength(100, MinimumLength = 8), DataType(DataType.Password)] public string NovaSenha { get; set; } = string.Empty;
-    [Required, Compare(nameof(NovaSenha)), DataType(DataType.Password), Display(Name = "Confirmar senha")] public string ConfirmarSenha { get; set; } = string.Empty;
-}

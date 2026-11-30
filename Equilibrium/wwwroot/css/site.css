@@ -349,6 +349,15 @@ a:hover {
     font-size: 14px;
 }
 
+.card a.auth-button {
+    color: var(--surface);
+}
+
+.card a.auth-button:hover,
+.card a.auth-button:focus {
+    color: var(--surface);
+}
+
 .card form {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -479,6 +488,9 @@ a {
 .auth-grid .full { grid-column: 1 / -1; }
 .auth-button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 12px; padding: 12px 18px; border: 0; border-radius: 10px; background: var(--savory-sage); color: var(--surface); font: inherit; line-height: 1.4; text-align: center; text-decoration: none; cursor: pointer; }
 .auth-button:hover, .auth-button:focus { background: #35566D; color: var(--surface); text-decoration: none; }
+.auth-card .card > a.auth-button { color: #F8F6EF; font-size: 14px; }
+.auth-card .card > a.auth-button:hover,
+.auth-card .card > a.auth-button:focus { color: #F8F6EF; }
 .auth-card .d-flex > .auth-button { margin-top: 0; }
 .auth-help, .auth-switch { display: block; margin-top: 18px; text-align: center; font-size: 14px; }
 .auth-switch { margin-bottom: 0; color: var(--muted-ink); }
